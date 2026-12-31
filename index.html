@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Free Period — when is your group actually free?</title>
+<meta name="description" content="Mark the times you're busy, send the link to your group, and Free Period finds the times you are all actually free. No accounts, no server — the whole group's week lives in the link.">
+<meta name="theme-color" content="#0d0f1a">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="app.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Period">
+<meta property="og:description" content="Mark when you're busy, send the link, find when your group is actually free.">
+<meta property="og:image" content="https://meerab-pro.github.io/free-period/og.png">
+<meta property="og:url" content="https://meerab-pro.github.io/free-period/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Free <em>Period</em></h1>
+    <p class="lede">Mark when you're busy. Send the link. It finds when you are
+      <b>all actually free</b>.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="card" id="answer-card" aria-live="polite">
+    <h2 id="answer-head">The answer</h2>
+    <div id="answer"></div>
+    <div class="need" role="group" aria-label="How long do you need">
+      <span class="needlab">How long do you need?</span>
+      <div class="needs" id="needs">
+        <button type="button" class="pill" data-slots="1">30 min</button>
+        <button type="button" class="pill on" data-slots="2">1 hour</button>
+        <button type="button" class="pill" data-slots="4">2 hours</button>
+        <button type="button" class="pill" data-slots="6">3 hours</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Who is in</h2>
+    <div class="who" id="who"></div>
+    <p class="note" id="who-note" style="margin-top:12px"></p>
+  </section>
+
+  <section class="card">
+    <h2>Your week</h2>
+    <div class="me">
+      <label for="name">Your name</label>
+      <input id="name" type="text" maxlength="24" placeholder="Your name" autocomplete="off">
+      <button class="primary" id="save" type="button">Save my week</button>
+    </div>
+    <p class="hint" id="grid-hint">Tap or drag across the times you are <b>busy</b>. Leave the rest blank.</p>
+    <div class="gridwrap"><div class="grid" id="grid"></div></div>
+    <p class="gridkey">
+      <span><i class="k1"></i>free</span>
+      <span><i class="k2"></i>busy</span>
+    </p>
+  </section>
+
+  <section class="card">
+    <h2>Send it on</h2>
+    <div class="share">
+      <button class="ghost" id="copy" type="button">Copy the link for your group</button>
+      <button class="ghost" id="reset" type="button">Start a new group</button>
+    </div>
+    <p class="note" style="margin-top:14px">
+      Everyone's week is inside the link itself. There is no account, no database and
+      no server — nothing you type is sent anywhere, and the page works offline.
+      Whoever has the link can see the group's busy times, so send it to your group
+      and not further.
+    </p>
+  </section>
+
+  <p class="srcs"><a href="about.html">How it works, and where it stops</a></p>
+</main>
+
+<script src="js/week.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

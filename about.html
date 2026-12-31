@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>How it works — Free Period</title>
+<meta name="description" content="How Free Period finds a shared gap, why the whole group's week lives in the link, and the things it refuses to do.">
+<meta name="theme-color" content="#0d0f1a">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="wrap" style="padding-top:60px">
+  <h1 style="font-size:clamp(38px,8vw,66px)">How it works</h1>
+  <p class="lede" style="max-width:26em;margin-left:0;text-align:left">
+    Everyone marks the times they are busy. It finds the gaps you all share,
+    and when there aren't any it says so instead of inventing one.</p>
+
+  <section class="card">
+    <h2>There is no server</h2>
+    <p class="note">
+      The whole group's week is packed into the link itself. Each person's week is
+      210 half-hour slots from 07:00 to 22:00 across seven days, stored as one bit
+      per slot — 27 bytes — then written into the address bar.<br><br>
+      That means <b>no account, no database, no login and nothing to leak</b>. Nothing
+      you type is sent anywhere. It works offline, and it will still work in a year
+      because there is no service behind it to shut down.<br><br>
+      The trade-off is real and worth saying: <b>whoever holds the link can see the
+      group's busy times.</b> Send it to your group, not further. There is no way to
+      take it back once sent, because there is nothing central to delete it from.
+    </p>
+  </section>
+
+  <section class="card">
+    <h2>How it picks a time</h2>
+    <p class="note">
+      It counts, for every half hour of the week, how many of you are busy. A gap is
+      a run of consecutive half hours, <b>within a single day</b>, where that count is
+      zero. Blocks never run past midnight into the next day, because nobody means
+      that when they ask when you are free.<br><br>
+      Gaps are ranked longest first. Ties break on the earlier slot in the week, so
+      the same group always gets the same answer rather than one that depends on who
+      typed their name first.<br><br>
+      It only offers gaps of at least an hour. A shared twenty minutes is not a time
+      you can meet in, so it is not offered as one.
+    </p>
+  </section>
+
+  <section class="card">
+    <h2>What it refuses</h2>
+    <p class="note">
+      <b>One person is not a group.</b> With a single week filled in there is nothing
+      to intersect, so it says that instead of showing you your own free time back.<br><br>
+      <b>When nothing works, it says nothing works.</b> It will not quietly shorten the
+      meeting or drop somebody to manufacture an answer. Instead it shows the closest
+      blocks where exactly one person is busy, and <b>names them and says how much of
+      the block they would have to give up</b> — so the group can decide, rather than
+      the app deciding for them.<br><br>
+      <b>If even that is impossible</b> — more than one person busy in every block — it
+      offers nothing at all and says so.
+    </p>
+  </section>
+
+  <section class="card">
+    <h2>Things worth knowing</h2>
+    <p class="note">
+      The grid runs 07:00 to 22:00 in half hours. Anything outside that is not
+      modelled, and a half hour is the smallest unit it understands.<br><br>
+      It is one week, repeating. It does not know about specific dates, holidays or
+      one-off events, and it does not know what time zone anybody is in — everyone's
+      grid means their own local clock, so a group spread across time zones will get
+      an answer that is wrong for someone. Use it with people who share a timetable.<br><br>
+      A group is capped at 12 people, to keep the link short enough to send.
+    </p>
+  </section>
+
+  <section class="card">
+    <h2>How it was built</h2>
+    <p class="note">
+      Plain HTML, CSS and JavaScript. No framework, no build step, no dependencies.
+      All the scheduling lives in one file with no interface code in it, so it can be
+      tested on its own — 25 tests cover the packing and unpacking of the link,
+      damaged links, blocks that must not cross midnight, and every case where it is
+      supposed to refuse.<br><br>
+      The idea and the code were produced with AI assistance (Claude Code). No user
+      testing has been done.
+    </p>
+  </section>
+
+  <p class="srcs"><a href="index.html">Back</a></p>
+</main>
+</body>
+</html>
